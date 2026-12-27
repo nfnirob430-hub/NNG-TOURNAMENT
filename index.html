@@ -4,70 +4,73 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
 <title>NNG TOURNAMENT</title>
 <style>
+:root{--purple:#7200df;--deep:#321080;--ink:#171321;--muted:#77758a}
 *{box-sizing:border-box}
-body{margin:0;background:#fff8ff;color:#17151d;font-family:Arial,sans-serif;padding-bottom:82px}
-button,input,select{font:inherit}
-button{cursor:pointer}
-header{height:70px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;box-shadow:0 2px 8px #0001;position:sticky;top:0;z-index:5}
-.brand{font-size:19px;font-weight:900}
-.logo{background:#7137d8;color:white;padding:9px;border-radius:12px;margin-right:6px}
-.wallet-small{border:1px solid #d9b8e9;border-radius:30px;padding:8px 11px;color:#7439ce;font-weight:bold}
-.page{display:none;padding:15px}
+body{margin:0;background:#fffaff;color:var(--ink);font-family:Arial,"Noto Sans Bengali",sans-serif;padding-bottom:85px}
+button,input,select{font:inherit}button{cursor:pointer}
+header{height:76px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:9px 13px;gap:8px;box-shadow:0 2px 9px #d9c9f455;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:9px;font-size:clamp(16px,4vw,23px);font-weight:1000;white-space:nowrap}
+.logo{width:55px;height:55px;flex:none;border-radius:15px;background:linear-gradient(145deg,#8b00ff,#311078);color:white;display:grid;place-items:center;font-size:18px;box-shadow:0 3px 8px #6500c955}
+.brand b{color:#7500db;font-style:italic}
+.wallet-small{border:2px solid #e4d3ff;border-radius:30px;padding:8px 10px;color:#5b12bd;font-weight:900;white-space:nowrap;font-size:13px}
+.page{display:none;padding:13px}
 .page.active{display:block}
-.banner{height:165px;border-radius:16px;background:linear-gradient(120deg,#5b27ba,#17152d,#a13bd2);color:white;display:grid;place-items:center;text-align:center;margin-bottom:14px;padding:15px}
-.banner h1{font-size:30px;margin:0 0 8px}
-.notice{background:#fff0d9;color:#a85d12;padding:12px;border-radius:10px;margin:12px 0;font-weight:bold}
-.section-title{font-size:20px;font-weight:900;margin:20px 0 13px}
-.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.mode-card{background:white;border:1px solid #ded0ef;border-radius:13px;overflow:hidden;cursor:pointer;box-shadow:0 3px 7px #0001}
-.mode-art{height:105px;background:linear-gradient(135deg,#1378b9,#18274c,#6824ba);display:grid;place-items:center;color:white;font-size:19px;font-weight:900;text-align:center;padding:8px}
-.mode-info{padding:10px}
-.muted{color:#888;font-size:12px;margin-top:6px}
+.hero{width:100%;aspect-ratio:2.63/1;object-fit:cover;border-radius:17px;display:block;box-shadow:0 4px 12px #4a00a52a}
+.notice{margin:13px 2px 17px;background:#fff0c9;color:#8b260b;border-radius:13px;padding:13px;font-size:14px;font-weight:900;line-height:1.5}
+.section-title{font-size:23px;font-weight:1000;margin:18px 0 13px}
+.mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 12px}
+.mode-card{background:white;border:1.5px solid #d8bfff;border-radius:16px;overflow:hidden;box-shadow:0 4px 9px #7d31cf30;cursor:pointer}
+.mode-art{height:112px;position:relative;overflow:hidden;background:#21133d}
+.mode-art img{width:100%;height:100%;object-fit:cover;display:block}
+.mode-art span{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:white;font-weight:1000;font-size:18px;text-shadow:0 2px 5px #000;background:linear-gradient(0deg,#170b37b8,transparent)}
+.mode-info{padding:11px}
+.muted{color:#888;font-size:12px;margin-top:5px}
 .topline{display:flex;align-items:center;gap:12px;margin-bottom:15px}
-.back{border:0;background:#eee5fa;border-radius:10px;padding:9px 14px;font-size:20px}
-.match-card,.panel-card{background:white;border:1px solid #e2d4f5;border-radius:16px;margin:13px 0;overflow:hidden;box-shadow:0 4px 10px #0001}
+.back{border:0;background:#eee5fa;border-radius:10px;padding:9px 15px;font-size:22px;color:#6425b5}
+.match-card,.panel-card,.result-card{background:white;border:1px solid #e2d4f5;border-radius:16px;margin:13px 0;overflow:hidden;box-shadow:0 4px 10px #7d31cf18}
 .match-head{display:flex;gap:10px;align-items:center;padding:13px}
-.match-thumb{height:58px;width:65px;border-radius:10px;background:linear-gradient(135deg,#1387be,#25305b,#6924b5);display:grid;place-items:center;color:white;font-weight:bold}
-.match-name{font-weight:900}
+.match-thumb{height:58px;width:65px;flex:none;border-radius:10px;overflow:hidden;background:#321080}
+.match-thumb img{width:100%;height:100%;object-fit:cover}
+.match-name{font-weight:900;font-size:14px}
 .match-date{color:#d77b51;font-size:12px;margin-top:6px}
 .match-id{margin-left:auto;background:#7040c7;color:white;padding:8px;border-radius:9px;font-weight:bold}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:7px}
 .stat{border:1px solid #e8def2;border-radius:10px;text-align:center;padding:10px 3px}
 .stat small{display:block;color:#888;font-size:10px;margin-bottom:5px}
-.stat b{font-size:16px}
+.stat b{font-size:14px}
 .match-meta{display:flex;justify-content:space-around;padding:8px;font-size:12px;color:#555}
 .progress{height:8px;background:#eee;border-radius:20px;margin:5px 13px 10px;overflow:hidden}
-.progress span{height:100%;display:block;background:linear-gradient(90deg,#ff8140,#f3a21b)}
+.progress span{height:100%;display:block;background:linear-gradient(90deg,#8a35e9,#d18aff)}
 .slots{padding:5px 13px;display:flex;justify-content:space-between;font-size:12px}
 .join-btn,.primary{width:calc(100% - 26px);margin:8px 13px 11px;border:0;border-radius:11px;padding:12px;color:white;background:linear-gradient(90deg,#13a978,#27c98b);font-weight:bold}
-.primary{width:100%;margin:8px 0;background:#7139d1}
+.primary{width:100%;margin:8px 0;background:linear-gradient(90deg,#7139d1,#9b43ec)}
 .join-btn:disabled{background:#a5a9b9}
 .match-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px 12px}
-.light-btn,.secondary{background:#f6f5ff;color:#3868c9;border:1px solid #c9d9ff;border-radius:10px;padding:10px 5px;font-weight:bold}
+.light-btn,.secondary{background:#f6f1ff;color:#632bb4;border:1px solid #d9c5fa;border-radius:10px;padding:10px 5px;font-weight:bold}
 .password-note{background:#f3ddff;color:#6021a8;text-align:center;padding:10px;font-weight:bold;font-size:13px}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#f3edf8;display:grid;grid-template-columns:repeat(4,1fr);padding:8px 3px;z-index:10}
-.nav-btn{border:0;background:none;color:#555;font-size:12px;padding:5px}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:grid;grid-template-columns:repeat(4,1fr);padding:8px 3px;z-index:10;box-shadow:0 -3px 12px #6d28a51c}
+.nav-btn{border:0;background:none;color:#777;font-size:12px;padding:5px}
 .nav-btn span{display:block;font-size:21px;margin-bottom:4px}
 .nav-btn.active{color:#7138d1;font-weight:bold}
 .modal{display:none;position:fixed;inset:0;background:#0008;z-index:20;align-items:center;justify-content:center;padding:15px}
 .modal.show{display:flex}
 .modal-box{width:100%;max-width:450px;background:white;border-radius:16px;overflow:hidden;max-height:90vh;overflow-y:auto}
-.modal-head{background:#ffdb48;padding:14px;font-size:18px;font-weight:900;display:flex;justify-content:space-between;align-items:center}
+.modal-head{background:linear-gradient(90deg,#7139d1,#9b43ec);color:white;padding:14px;font-size:18px;font-weight:900;display:flex;justify-content:space-between;align-items:center}
 .modal-body{padding:16px}
 .close{border:0;background:#eee;border-radius:50%;width:29px;height:29px}
-.field{width:100%;padding:12px;border:1px solid #ccc;border-radius:9px;margin:6px 0 12px;background:white}
+.field{width:100%;padding:12px;border:1px solid #d8c8ed;border-radius:9px;margin:6px 0 12px;background:white}
 .label{font-size:13px;font-weight:bold;display:block;margin-top:5px}
-.result-card{background:white;border-radius:12px;padding:13px;margin:10px 0;border:1px solid #eadcf5}
 .small-note{font-size:11px;color:#777;text-align:center;margin:12px}
-.profile-head{background:linear-gradient(120deg,#38b6e8,#4e5b87);color:white;text-align:center;margin:-15px -15px 0;padding:25px 10px}
-.avatar{width:70px;height:70px;background:#ffd64c;border:4px solid white;border-radius:50%;display:grid;place-items:center;font-size:35px;margin:0 auto 10px}
+.profile-head{background:linear-gradient(120deg,#7626d6,#321080);color:white;text-align:center;margin:-13px -13px 0;padding:25px 10px}
+.avatar{width:70px;height:70px;background:#fff;border:4px solid #e8d5ff;border-radius:50%;display:grid;place-items:center;font-size:35px;margin:0 auto 10px}
 .profile-stats{display:flex;justify-content:space-around;margin-top:20px}
 .profile-stats b{font-size:22px;display:block}
-.profile-menu{background:white;margin:0 -15px}
+.profile-menu{background:white;margin:0 -13px}
 .menu-item{padding:15px 20px;border-bottom:1px solid #eee;cursor:pointer}
-.logout{margin:22px 0 8px;width:100%;padding:13px;border:0;border-radius:25px;background:#40a9e8;color:white}
+.logout{margin:22px 0 8px;width:100%;padding:13px;border:0;border-radius:25px;background:#7139d1;color:white;font-weight:bold}
 .admin-wrap{background:#17122b;color:white;border-radius:15px;padding:15px;margin-bottom:15px}
 .admin-wrap h2{margin:5px 0}
 .admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
@@ -77,36 +80,30 @@ header{height:70px;background:#fff;display:flex;align-items:center;justify-conte
 .admin-tabs{display:flex;gap:7px;overflow:auto;margin:12px 0}
 .admin-tabs button{white-space:nowrap;border:0;border-radius:20px;padding:9px 12px;background:#eee5fa;color:#4f258c;font-weight:bold}
 .admin-tabs button.active{background:#7139d1;color:white}
-.table-row{padding:10px 0;border-bottom:1px solid #eee;font-size:13px}
+.table-row{padding:10px 0;border-bottom:1px solid #eee;font-size:13px;overflow-wrap:anywhere}
 .danger{background:#ffe9e9;color:#b42323;border:1px solid #ffcaca;border-radius:9px;padding:9px}
 .ok{color:#11804a;font-weight:bold}
+.login-box{text-align:center;background:white;border:1px solid #e5d6f6;border-radius:17px;padding:20px;margin:20px 0}
+.login-google{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;background:white;font-weight:bold}
+.hidden{display:none!important}
 </style>
 </head>
 <body>
 
 <header>
-<div class="brand"><span class="logo">NNG</span> TOURNAMENT</div>
-<div class="wallet-small">⭐ <span id="headBalance">1000</span> Points</div>
+<div class="brand"><span class="logo">NNG</span><span><b>NNG</b> TOURNAMENT</span></div>
+<div class="wallet-small" id="headWallet">🔒 Login</div>
 </header>
 
 <section id="play" class="page active">
-<div class="banner">
-<div>
-<h1>NNG TOURNAMENT</h1>
-<b>PLAY • COMPETE • WIN</b>
-<p>FREE FIRE MATCHES</p>
-</div>
-</div>
+<img class="hero" src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1200" alt="Gaming tournament banner">
 <div class="notice" id="noticeText">📢 NNG TOURNAMENT — Welcome Players! Match Rules মেনে খেলুন।</div>
-<div class="section-title">🔥 FREE FIRE</div>
+<div class="section-title">🔥 FREE FIRE TOURNAMENT</div>
 <div class="mode-grid" id="modeGrid"></div>
 </section>
 
 <section id="matches" class="page">
-<div class="topline">
-<button class="back" onclick="go('play')">‹</button>
-<b id="matchTitle">Matches</b>
-</div>
+<div class="topline"><button class="back" onclick="go('play')">‹</button><b id="matchTitle">Matches</b></div>
 <div id="matchList"></div>
 </section>
 
@@ -121,21 +118,28 @@ header{height:70px;background:#fff;display:flex;align-items:center;justify-conte
 </section>
 
 <section id="profile" class="page">
+<div id="guestBox" class="login-box">
+<h2>👤 Player Login</h2>
+<p>Points ও Match Join করতে Google Login করুন।</p>
+<button class="login-google" onclick="login()">🌐 Continue with Google</button>
+</div>
+<div id="userBox" class="hidden">
 <div class="profile-head">
 <div class="avatar">👤</div>
 <div id="profileName" style="font-weight:bold;font-size:20px">Player</div>
-<div id="profileEmail" style="font-size:12px;margin-top:5px">Guest Player</div>
+<div id="profileEmail" style="font-size:12px;margin-top:5px"></div>
 <div class="profile-stats">
 <div><b id="playedCount">0</b>Matches</div>
-<div><b id="profileBalance">1000</b>Points</div>
+<div><b id="profileBalance">0</b>Points</div>
 </div>
 </div>
 <div class="profile-menu">
 <div class="menu-item" onclick="editName()">👤 My Profile</div>
 <div class="menu-item" onclick="showRules()">📋 All Rules</div>
-<div class="menu-item" onclick="adminLogin()">🔐 Admin Login</div>
+<div class="menu-item" onclick="adminLogin()">🔐 Admin Panel</div>
 </div>
 <button class="logout" onclick="logout()">Logout</button>
+</div>
 <div class="small-note">NNG TOURNAMENT</div>
 </section>
 
@@ -148,26 +152,35 @@ header{height:70px;background:#fff;display:flex;align-items:center;justify-conte
 <div class="admin-grid">
 <div class="admin-stat"><small>TOTAL MATCHES</small><b id="aMatches">0</b></div>
 <div class="admin-stat"><small>TOTAL JOINED</small><b id="aJoined">0</b></div>
-<div class="admin-stat"><small>POINTS IN JOIN FEES*</small><b id="aFees">0</b></div>
+<div class="admin-stat"><small>JOIN FEES</small><b id="aFees">0</b></div>
 <div class="admin-stat"><small>ACTIVE MATCHES</small><b id="aActive">0</b></div>
 </div>
 <div class="admin-tabs">
 <button class="active" onclick="adminTab('matchesTab',this)">Matches</button>
-<button onclick="adminTab('playersTab',this)">Joined Players</button>
+<button onclick="adminTab('playersTab',this)">Players</button>
 <button onclick="adminTab('settingsTab',this)">Notice</button>
 </div>
 <div id="matchesTab">
 <button class="primary" onclick="editMatch()">＋ Add New Match</button>
 <div id="adminMatchList"></div>
 </div>
-<div id="playersTab" style="display:none"><div id="adminPlayers"></div></div>
+<div id="playersTab" style="display:none">
+<h3>Player Points Control</h3>
+<p class="small-note">Player UID দিয়ে Points যোগ বা কমাও।</p>
+<label class="label">Player UID</label>
+<input class="field" id="pointUid" placeholder="Player Firebase UID">
+<label class="label">Points (+ যোগ / - কমানো)</label>
+<input class="field" id="pointAmount" type="number" placeholder="যেমন 100">
+<button class="primary" onclick="changePoints()">Update Points</button>
+<div id="adminPlayers"></div>
+</div>
 <div id="settingsTab" style="display:none">
 <label class="label">Notice Text</label>
 <input class="field" id="adminNotice" placeholder="Notice লিখুন">
 <button class="primary" onclick="saveNotice()">Save Notice</button>
 </div>
 <button class="secondary" onclick="logout()">Admin Logout</button>
-<div class="small-note">*সব হিসাব Points-এ; বাস্তব টাকা নয়।</div>
+<div class="small-note">Points হলো ভার্চুয়াল গেম পয়েন্ট।</div>
 </section>
 
 <nav class="bottom-nav">
@@ -179,10 +192,7 @@ header{height:70px;background:#fff;display:flex;align-items:center;justify-conte
 
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
 <div class="modal-box">
-<div class="modal-head">
-<span id="modalHead">NNG</span>
-<button class="close" onclick="closeModal()">×</button>
-</div>
+<div class="modal-head"><span id="modalHead">NNG</span><button class="close" onclick="closeModal()">×</button></div>
 <div class="modal-body" id="modalBody"></div>
 </div>
 </div>
@@ -190,7 +200,6 @@ header{height:70px;background:#fff;display:flex;align-items:center;justify-conte
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-
 <script>
 const firebaseConfig={
 apiKey:"AIzaSyD--61Nr-cZ1-a340fqqGG00kBZjvnxdrE",
@@ -201,37 +210,23 @@ messagingSenderId:"113054581623",
 appId:"1:113054581623:web:abda6d19a2d390c9c65772",
 measurementId:"G-WW585KYV8N"
 };
-
 const ADMIN_EMAIL="nfnirob430@gmail.com";
-
 const modes=[
-["BR MATCH","Battle Royale"],
-["CLASH SQUAD","Clash Squad"],
-["LONE WOLF","Lone Wolf"],
-["CS 1V1 2V2","Custom Room"],
-["LW HEADSHOT","Headshot"],
-["CS HEADSHOT","Headshot"],
-["DAILY SCRIMS","Daily Scrims"],
-["CUSTOM MATCH","Custom Match"]
+["BR MATCH","Battle Royale","photo-1542751371-adc38448a05e"],
+["CLASH SQUAD","Clash Squad","photo-1511512578047-dfb367046420"],
+["LONE WOLF","Lone Wolf","photo-1542751371-adc38448a05e"],
+["CS 1V1 2V2","Custom Room","photo-1511512578047-dfb367046420"],
+["LW HEADSHOT","Headshot","photo-1542751371-adc38448a05e"],
+["CS HEADSHOT","Headshot","photo-1511512578047-dfb367046420"],
+["DAILY SCRIMS","Daily Scrims","photo-1542751371-adc38448a05e"],
+["CUSTOM MATCH","Custom Match","photo-1511512578047-dfb367046420"]
 ];
-
-let db,auth,user=null,isAdmin=false,matches=[],joined=[],currentMode="BR MATCH",selectedMatch=null;
-let playerName=localStorage.getItem("nng_name")||"Player";
-let balance=Number(localStorage.getItem("nng_balance")||1000);
-let adminView="matchesTab";
-
+let db,auth,user=null,isAdmin=false,matches=[],joined=[],balance=0,currentMode="BR MATCH";
+let playerName="Player";
 const $=id=>document.getElementById(id);
-
-function openModal(t,h){
-$("modalHead").textContent=t;
-$("modalBody").innerHTML=h;
-$("modal").classList.add("show");
-}
-
-function closeModal(){
-$("modal").classList.remove("show");
-}
-
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function openModal(t,h){$("modalHead").textContent=t;$("modalBody").innerHTML=h;$("modal").classList.add("show");}
+function closeModal(){$("modal").classList.remove("show");}
 function go(p){
 if(p==="admin"&&!isAdmin)return alert("Admin access প্রয়োজন");
 document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
@@ -241,429 +236,213 @@ if(p==="myMatches")renderMyMatches();
 if(p==="profile")updateProfile();
 if(p==="admin")renderAdmin();
 }
-
 function updateProfile(){
+$("guestBox").classList.toggle("hidden",!!user);
+$("userBox").classList.toggle("hidden",!user);
+$("headWallet").textContent=user?"⭐ "+balance+" Points":"🔒 Login";
+if(!user)return;
 $("profileName").textContent=playerName;
-$("profileEmail").textContent=user?.email||"Guest Player";
+$("profileEmail").textContent=user.email||"";
 $("profileBalance").textContent=balance;
-$("headBalance").textContent=balance;
 $("playedCount").textContent=joined.length;
 }
-
 function renderModes(){
 $("modeGrid").innerHTML=modes.map(m=>`
 <div class="mode-card" onclick="openMode('${m[0]}')">
-<div class="mode-art">${m[0]}</div>
+<div class="mode-art"><img src="https://images.unsplash.com/${m[2]}?w=700&q=80" alt="Gaming"><span>${m[0]}</span></div>
 <div class="mode-info"><b>${m[0]}</b><div class="muted">${m[1]}</div></div>
 </div>`).join("");
 }
-
 function openMode(name){
-currentMode=name;
-$("matchTitle").textContent=name+" Matches";
-let f=matches.filter(m=>
-name==="BR MATCH"?m.mode.startsWith("BR"):
-name==="CLASH SQUAD"?m.mode.startsWith("CS"):
-name==="LONE WOLF"?m.mode.includes("Lone"):
-name==="CS 1V1 2V2"||name==="CS HEADSHOT"?m.mode.startsWith("CS"):
-name==="LW HEADSHOT"?m.mode.includes("Lone"):true
-);
-$("matchList").innerHTML=f.length?f.map(matchCard).join(""):'<div class="result-card">এই ক্যাটাগরিতে এখন কোনো ম্যাচ নেই।</div>';
+currentMode=name;$("matchTitle").textContent=name+" Matches";
+let f=matches.filter(m=>name==="BR MATCH"?m.mode.startsWith("BR"):name==="CLASH SQUAD"?m.mode.startsWith("CS"):name==="LONE WOLF"||name==="LW HEADSHOT"?m.mode.includes("Lone"):name==="CS 1V1 2V2"||name==="CS HEADSHOT"?m.mode.startsWith("CS"):true);
+$("matchList").innerHTML=f.length?f.map(matchCard).join(""):'<div class="result-card" style="padding:15px">এই ক্যাটাগরিতে এখন কোনো ম্যাচ নেই।</div>';
 go("matches");
 }
-
 function matchCard(m){
 let count=joined.some(j=>j.matchId===String(m.id));
 let full=(m.joinedCount||0)>=(m.max||50);
-return `
-<div class="match-card">
-<div class="match-head">
-<div class="match-thumb">FF</div>
-<div>
-<div class="match-name">${esc(m.mode)} | ${esc(m.type||"Mobile")}</div>
-<div class="match-date">${esc(m.date)} • ${esc(m.time)}</div>
-</div>
-<div class="match-id">#${esc(m.id)}</div>
-</div>
+return `<div class="match-card">
+<div class="match-head"><div class="match-thumb"><img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=200" alt="Gaming"></div>
+<div><div class="match-name">${esc(m.mode)} | ${esc(m.type||"Mobile")}</div><div class="match-date">${esc(m.date)} • ${esc(m.time)}</div></div>
+<div class="match-id">#${esc(m.id)}</div></div>
 <div class="stats">
 <div class="stat"><small>WIN PRIZE</small><b>${m.win||0} Points</b></div>
 <div class="stat"><small>PER KILL</small><b>${m.kill||0} Points</b></div>
-<div class="stat"><small>JOIN FEE</small><b>${m.fee||0} Points</b></div>
-</div>
-<div class="match-meta">
-<span>🗺 ${esc(m.map||"Bermuda")}</span>
-<b>👥 ${m.joinedCount||0}/${m.max||50}</b>
-<span>📱 ${esc(m.type||"Mobile")}</span>
-</div>
+<div class="stat"><small>JOIN FEE</small><b>${m.fee||0} Points</b></div></div>
+<div class="match-meta"><span>🗺 ${esc(m.map||"Bermuda")}</span><b>👥 ${m.joinedCount||0}/${m.max||50}</b><span>📱 ${esc(m.type||"Mobile")}</span></div>
 <div class="progress"><span style="width:${Math.min(100,(m.joinedCount||0)/(m.max||50)*100)}%"></span></div>
-<div class="slots">
-<span>${Math.max(0,(m.max||50)-(m.joinedCount||0))} spots left</span>
-<b>${m.joinedCount||0}/${m.max||50}</b>
-</div>
-<button class="join-btn" ${full||count?"disabled":""} onclick="joinMatch('${m.id}')">${full?"MATCH FULL":count?"JOINED":"JOIN MATCH"}</button>
-<div class="match-actions">
-<button class="light-btn" onclick="roomDetails('${m.id}')">🔑 Room Details</button>
-<button class="light-btn" onclick="prizeDetails('${m.id}')">🏆 Prize Details</button>
-</div>
-<div class="password-note">🔔 Room details শুধু Joined Players দেখতে পারবে।</div>
-</div>`;
+<div class="slots"><span>${Math.max(0,(m.max||50)-(m.joinedCount||0))} spots left</span><b>${m.joinedCount||0}/${m.max||50}</b></div>
+<button class="join-btn" ${full||count||!user?"disabled":""} onclick="joinMatch('${m.id}')">${!user?"LOGIN TO JOIN":full?"MATCH FULL":count?"JOINED":"JOIN MATCH"}</button>
+<div class="match-actions"><button class="light-btn" onclick="roomDetails('${m.id}')">🔑 Room Details</button><button class="light-btn" onclick="prizeDetails('${m.id}')">🏆 Prize Details</button></div>
+<div class="password-note">🔔 Room details শুধু Joined Players দেখতে পারবে।</div></div>`;
 }
-
-function esc(s){
-return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function login(){
+try{let p=new firebase.auth.GoogleAuthProvider();await auth.signInWithPopup(p);}
+catch(e){alert("Login হয়নি: "+e.message);}
 }
-
+async function logout(){
+if(!confirm("Logout করতে চাও?"))return;
+try{await auth.signOut();location.reload();}catch(e){alert(e.message);}
+}
 async function joinMatch(id){
-let m=matches.find(x=>String(x.id)===String(id));
-if(!m)return;
+if(!user)return alert("প্রথমে Google Login করো");
+let m=matches.find(x=>String(x.id)===String(id));if(!m)return;
 if(joined.some(j=>j.matchId===String(id)))return alert("তুমি ইতিমধ্যে Join করেছ");
 if((m.joinedCount||0)>=(m.max||50))return alert("Match Full");
-selectedMatch=m;
-openModal("MATCH JOIN",`
-<label class="label">Player Name</label>
-<input class="field" id="joinName" value="${esc(playerName)}">
-<label><input type="checkbox" id="agree"> Tournament Rules মেনে নিচ্ছি</label>
-<button class="primary" onclick="confirmJoin('${id}')">Confirm Join</button>
-<p class="small-note">Join Fee: ${m.fee||0} Points (ভার্চুয়াল পয়েন্ট)</p>
-`);
+if(balance<(m.fee||0))return alert("পর্যাপ্ত Points নেই। Admin-এর সাথে যোগাযোগ করো।");
+openModal("MATCH JOIN",`<label class="label">Player Name</label><input class="field" id="joinName" value="${esc(playerName)}"><label><input type="checkbox" id="agree"> Tournament Rules মেনে নিচ্ছি</label><button class="primary" onclick="confirmJoin('${id}')">Confirm Join</button><p class="small-note">Join Fee: ${m.fee||0} Points</p>`);
 }
-
 async function confirmJoin(id){
-let name=$("joinName").value.trim();
-if(!name)return alert("Player Name লিখো");
+let name=$("joinName").value.trim();if(!name)return alert("Player Name লিখো");
 if(!$("agree").checked)return alert("Rules মেনে নিতে হবে");
-let m=matches.find(x=>String(x.id)===String(id));
-if(!m||!user)return alert("Connection হচ্ছে না");
+let m=matches.find(x=>String(x.id)===String(id));if(!m||!user)return;
 try{
 let ref=db.collection("joins").doc(String(id)+"_"+user.uid);
-await db.runTransaction(async tx=>{
 let mr=db.collection("matches").doc(String(id));
-let snap=await tx.get(mr);
-if(!snap.exists)throw Error("Match পাওয়া যায়নি");
-let data=snap.data();
-if((data.joinedCount||0)>=(data.max||50))throw Error("Match Full");
-let old=await tx.get(ref);
+let ur=db.collection("users").doc(user.uid);
+await db.runTransaction(async tx=>{
+let [ms,us,old]=await Promise.all([tx.get(mr),tx.get(ur),tx.get(ref)]);
+if(!ms.exists)throw Error("Match পাওয়া যায়নি");
+let d=ms.data(),u=us.exists?us.data():{};
 if(old.exists)throw Error("Already Joined");
-tx.set(ref,{
-matchId:String(id),
-mode:data.mode,
-uid:user.uid,
-name,
-email:user.email||"",
-joinedAt:firebase.firestore.FieldValue.serverTimestamp(),
-status:"Joined"
-});
+if((d.joinedCount||0)>=(d.max||50))throw Error("Match Full");
+if(Number(u.balance||0)<Number(d.fee||0))throw Error("পর্যাপ্ত Points নেই");
+tx.set(ref,{matchId:String(id),mode:d.mode,uid:user.uid,name,email:user.email||"",date:d.date,time:d.time,joinedAt:firebase.firestore.FieldValue.serverTimestamp(),status:"Joined"});
 tx.update(mr,{joinedCount:firebase.firestore.FieldValue.increment(1)});
+tx.set(ur,{balance:firebase.firestore.FieldValue.increment(-Number(d.fee||0))},{merge:true});
 });
-playerName=name;
-localStorage.setItem("nng_name",name);
-closeModal();
-await loadData();
-openMode(currentMode);
-alert("Match Join Successful!");
-}catch(e){
-alert(e.message||"Join করা যায়নি");
+playerName=name;await db.collection("users").doc(user.uid).set({name},{merge:true});
+closeModal();await loadData();openMode(currentMode);alert("Match Join Successful!");
+}catch(e){alert(e.message||"Join করা যায়নি");}
 }
-}
-
 async function roomDetails(id){
 let j=joined.find(x=>x.matchId===String(id));
 if(!j&&!isAdmin)return openModal("ROOM DETAILS","<p>Room ID ও Password দেখতে হলে আগে ম্যাচে Join করতে হবে।</p>");
-try{
-let s=await db.collection("roomSecrets").doc(String(id)).get();
-if(!s.exists)return openModal("ROOM DETAILS","<p>Admin এখনো Room ID ও Password দেয়নি।</p>");
-let d=s.data();
-openModal("🔑 ROOM DETAILS",`
-<p>Match #${esc(id)}</p>
-<p><b>Room ID:</b> ${esc(d.roomId||"Not set")}</p>
-<p><b>Password:</b> ${esc(d.password||"Not set")}</p>
-`);
-}catch(e){
-openModal("ROOM DETAILS","<p>Room Details দেখা যাচ্ছে না। Joined Player অথবা Admin account দিয়ে চেষ্টা করো।</p>");
+try{let s=await db.collection("roomSecrets").doc(String(id)).get();if(!s.exists)return openModal("ROOM DETAILS","<p>Admin এখনো Room ID ও Password দেয়নি।</p>");
+let d=s.data();openModal("🔑 ROOM DETAILS",`<p>Match #${esc(id)}</p><p><b>Room ID:</b> ${esc(d.roomId||"Not set")}</p><p><b>Password:</b> ${esc(d.password||"Not set")}</p>`);}
+catch(e){openModal("ROOM DETAILS","<p>Room Details দেখা যাচ্ছে না।</p>");}
 }
-}
-
 function prizeDetails(id){
-let m=matches.find(x=>String(x.id)===String(id));
-openModal("PRIZE DETAILS",`
-<p>🥇 Winner — ${Math.round((m.win||0)*.5)} Points</p>
-<p>🥈 2nd — ${Math.round((m.win||0)*.25)} Points</p>
-<p>🥉 3rd — ${Math.round((m.win||0)*.15)} Points</p>
-<p>🔥 Per Kill — ${m.kill||0} Points</p>
-<hr><b>Total Prize: ${m.win||0} Points</b>
-`);
+let m=matches.find(x=>String(x.id)===String(id));if(!m)return;
+openModal("PRIZE DETAILS",`<p>🥇 Winner — ${Math.round((m.win||0)*.5)} Points</p><p>🥈 2nd — ${Math.round((m.win||0)*.25)} Points</p><p>🥉 3rd — ${Math.round((m.win||0)*.15)} Points</p><p>🔥 Per Kill — ${m.kill||0} Points</p><hr><b>Total Prize: ${m.win||0} Points</b>`);
 }
-
 function renderMyMatches(){
-$("myMatchList").innerHTML=joined.length?joined.map(j=>`
-<div class="result-card">
-<b>${esc(j.mode)} #${esc(j.matchId)}</b>
-<p>${esc(j.date||"")} • ${esc(j.time||"")}</p>
-<p>Player: ${esc(j.name)}</p>
-<button class="light-btn" onclick="roomDetails('${j.matchId}')">🔑 Room Details</button>
-</div>`).join(""):'<div class="result-card">তুমি এখনো কোনো Match Join করোনি।</div>';
+if(!user)return $("myMatchList").innerHTML='<div class="result-card" style="padding:15px">My Matches দেখতে Google Login করুন।</div>';
+$("myMatchList").innerHTML=joined.length?joined.map(j=>`<div class="result-card" style="padding:13px"><b>${esc(j.mode)} #${esc(j.matchId)}</b><p>${esc(j.date||"")} • ${esc(j.time||"")}</p><p>Player: ${esc(j.name)}</p><button class="light-btn" onclick="roomDetails('${j.matchId}')">🔑 Room Details</button></div>`).join(""):'<div class="result-card" style="padding:15px">তুমি এখনো কোনো Match Join করোনি।</div>';
 }
-
 function editName(){
-openModal("MY PROFILE",`
-<label class="label">Player Name</label>
-<input class="field" id="newName" value="${esc(playerName)}">
-<button class="primary" onclick="playerName=$('newName').value.trim()||'Player';localStorage.setItem('nng_name',playerName);updateProfile();closeModal()">Save</button>
-`);
+openModal("MY PROFILE",`<label class="label">Player Name</label><input class="field" id="newName" value="${esc(playerName)}"><button class="primary" onclick="saveName()">Save</button>`);
 }
-
+async function saveName(){
+let n=$("newName").value.trim();if(!n)return alert("নাম লিখো");
+try{await db.collection("users").doc(user.uid).set({name:n},{merge:true});playerName=n;updateProfile();closeModal();}catch(e){alert(e.message);}
+}
 function showRules(){
-openModal("TOURNAMENT RULES",`
-<p>১. Hack/Cheat ব্যবহার করা যাবে না।</p>
-<p>২. Team Up নিষিদ্ধ, যদি ম্যাচে অনুমতি না থাকে।</p>
-<p>৩. ম্যাচের সময়ের আগে প্রস্তুত থাকতে হবে।</p>
-<p>৪. Room ID ও Password শুধু Joined Players-এর জন্য।</p>
-`);
+openModal("TOURNAMENT RULES",`<p>১. Hack/Cheat ব্যবহার করা যাবে না।</p><p>২. Team Up নিষিদ্ধ, যদি ম্যাচে অনুমতি না থাকে।</p><p>৩. ম্যাচের সময়ের আগে প্রস্তুত থাকতে হবে।</p><p>৪. Room ID ও Password শুধু Joined Players-এর জন্য।</p><p>৫. Points হলো ভার্চুয়াল গেম পয়েন্ট।</p>`);
 }
-
 async function adminLogin(){
 if(isAdmin)return go("admin");
-try{
-let provider=new firebase.auth.GoogleAuthProvider();
-await auth.signInWithPopup(provider);
-if(auth.currentUser.email?.toLowerCase()!==ADMIN_EMAIL){
-await auth.signOut();
-await auth.signInAnonymously();
-return alert("এই Gmail Admin নয়");
+if(!user)return login();
+if(user.email?.toLowerCase()!==ADMIN_EMAIL)return alert("এই Gmail Admin নয়");
+isAdmin=true;go("admin");
 }
-user=auth.currentUser;
-isAdmin=true;
-await loadData();
-go("admin");
-}catch(e){
-alert("Admin Login হয়নি: "+e.message);
-}
-}
-
-async function logout(){
-if(!confirm("Logout করতে চাও?"))return;
-await auth.signOut();
-await auth.signInAnonymously();
-location.reload();
-}
-
 function adminTab(id,btn){
 ["matchesTab","playersTab","settingsTab"].forEach(x=>$(x).style.display=x===id?"block":"none");
-document.querySelectorAll(".admin-tabs button").forEach(x=>x.classList.remove("active"));
-btn.classList.add("active");
-adminView=id;
+document.querySelectorAll(".admin-tabs button").forEach(x=>x.classList.remove("active"));btn.classList.add("active");
 if(id==="playersTab")loadAdminPlayers();
 }
-
 function renderAdmin(){
 if(!isAdmin)return;
 $("adminEmail").textContent=user.email;
 let total=matches.reduce((a,m)=>a+(m.joinedCount||0),0);
-$("aMatches").textContent=matches.length;
-$("aJoined").textContent=total;
+$("aMatches").textContent=matches.length;$("aJoined").textContent=total;
 $("aFees").textContent=matches.reduce((a,m)=>a+(m.joinedCount||0)*(m.fee||0),0);
 $("aActive").textContent=matches.filter(m=>(m.joinedCount||0)<(m.max||50)).length;
-$("adminMatchList").innerHTML=matches.map(m=>`
-<div class="panel-card" style="padding:12px">
-<b>${esc(m.mode)} #${esc(m.id)}</b>
-<p>${esc(m.map)} • ${esc(m.date)} • ${esc(m.time)}</p>
-<p>Joined: ${m.joinedCount||0}/${m.max} • Fee: ${m.fee} Points</p>
-<p>Prize: ${m.win} Points • Per Kill: ${m.kill} Points</p>
-<button class="light-btn" onclick="editMatch('${m.id}')">✏️ Edit Match</button>
-<button class="light-btn" onclick="editRoom('${m.id}')">🔑 Set Room</button>
-<button class="danger" onclick="deleteMatch('${m.id}')">Delete</button>
-</div>`).join("")||"কোনো ম্যাচ নেই";
-$("adminNotice").value=localStorage.getItem("nng_notice")||$("noticeText").textContent;
+$("adminMatchList").innerHTML=matches.map(m=>`<div class="panel-card" style="padding:12px"><b>${esc(m.mode)} #${esc(m.id)}</b><p>${esc(m.map)} • ${esc(m.date)} • ${esc(m.time)}</p><p>Joined: ${m.joinedCount||0}/${m.max} • Fee: ${m.fee} Points</p><p>Prize: ${m.win} Points • Per Kill: ${m.kill} Points</p><button class="light-btn" onclick="editMatch('${m.id}')">✏️ Edit</button> <button class="light-btn" onclick="editRoom('${m.id}')">🔑 Set Room</button> <button class="danger" onclick="deleteMatch('${m.id}')">Delete</button></div>`).join("")||"কোনো ম্যাচ নেই";
+$("adminNotice").value=$("noticeText").textContent;
 }
-
 function editMatch(id){
 if(!isAdmin)return;
-let m=id?matches.find(x=>String(x.id)===String(id)):{
-id:String(Date.now()).slice(-6),
-mode:"BR Solo",
-map:"Bermuda",
-date:new Date().toISOString().slice(0,10),
-time:"08:30 PM",
-fee:0,win:0,kill:0,max:50,joinedCount:0,type:"Mobile"
-};
+let m=id?matches.find(x=>String(x.id)===String(id)):{id:String(Date.now()).slice(-6),mode:"BR Solo",map:"Bermuda",date:new Date().toISOString().slice(0,10),time:"08:30 PM",fee:0,win:0,kill:0,max:50,joinedCount:0,type:"Mobile"};
 openModal(id?"EDIT MATCH":"ADD MATCH",`
-<label class="label">Match ID</label>
-<input class="field" id="f_id" value="${esc(m.id)}" ${id?"readonly":""}>
-<label class="label">Mode</label>
-<select class="field" id="f_mode">
-${["BR Solo","BR Duo","BR Squad","CS 1v1","CS 2v2","Lone Wolf","Custom Match"].map(x=>`<option ${m.mode===x?"selected":""}>${x}</option>`).join("")}
-</select>
-<label class="label">Map</label>
-<select class="field" id="f_map">
-${["Bermuda","Purgatory","Kalahari","Alpine","NexTerra","Iron Cage"].map(x=>`<option ${m.map===x?"selected":""}>${x}</option>`).join("")}
-</select>
-<label class="label">Date</label>
-<input class="field" id="f_date" type="date" value="${esc(m.date)}">
-<label class="label">Time</label>
-<input class="field" id="f_time" placeholder="08:30 PM" value="${esc(m.time)}">
-<label class="label">Join Fee (Points)</label>
-<input class="field" id="f_fee" type="number" min="0" value="${m.fee}">
-<label class="label">Win Prize (Points)</label>
-<input class="field" id="f_win" type="number" min="0" value="${m.win}">
-<label class="label">Per Kill (Points)</label>
-<input class="field" id="f_kill" type="number" min="0" value="${m.kill}">
-<label class="label">Maximum Players</label>
-<input class="field" id="f_max" type="number" min="1" value="${m.max}">
-<button class="primary" onclick="saveMatch('${id||""}')">Save Match</button>
-`);
+<label class="label">Match ID</label><input class="field" id="f_id" value="${esc(m.id)}" ${id?"readonly":""}>
+<label class="label">Mode</label><select class="field" id="f_mode">${["BR Solo","BR Duo","BR Squad","CS 1v1","CS 2v2","Lone Wolf","Custom Match"].map(x=>`<option ${m.mode===x?"selected":""}>${x}</option>`).join("")}</select>
+<label class="label">Map</label><select class="field" id="f_map">${["Bermuda","Purgatory","Kalahari","Alpine","NexTerra","Iron Cage"].map(x=>`<option ${m.map===x?"selected":""}>${x}</option>`).join("")}</select>
+<label class="label">Date</label><input class="field" id="f_date" type="date" value="${esc(m.date)}">
+<label class="label">Time</label><input class="field" id="f_time" placeholder="08:30 PM" value="${esc(m.time)}">
+<label class="label">Join Fee (Points)</label><input class="field" id="f_fee" type="number" min="0" value="${m.fee}">
+<label class="label">Win Prize (Points)</label><input class="field" id="f_win" type="number" min="0" value="${m.win}">
+<label class="label">Per Kill (Points)</label><input class="field" id="f_kill" type="number" min="0" value="${m.kill}">
+<label class="label">Maximum Players</label><input class="field" id="f_max" type="number" min="1" value="${m.max}">
+<button class="primary" onclick="saveMatch('${id||""}')">Save Match</button>`);
 }
-
 async function saveMatch(oldId){
-let id=$("f_id").value.trim();
-let data={
-id,
-mode:$("f_mode").value,
-map:$("f_map").value,
-date:$("f_date").value,
-time:$("f_time").value.trim(),
-fee:Number($("f_fee").value),
-win:Number($("f_win").value),
-kill:Number($("f_kill").value),
-max:Number($("f_max").value),
-type:"Mobile",
-joinedCount:oldId?(matches.find(x=>String(x.id)===oldId)?.joinedCount||0):0,
-updatedAt:firebase.firestore.FieldValue.serverTimestamp()
-};
-if(!id||!data.date||!data.time||data.max<1)return alert("সব তথ্য ঠিকভাবে পূরণ করো");
-try{
-await db.collection("matches").doc(id).set(data,{merge:true});
-closeModal();
-await loadData();
-renderAdmin();
-alert("Match Saved");
-}catch(e){
-alert("Save হয়নি: "+e.message);
+let id=$("f_id").value.trim(),data={id,mode:$("f_mode").value,map:$("f_map").value,date:$("f_date").value,time:$("f_time").value.trim(),fee:Number($("f_fee").value),win:Number($("f_win").value),kill:Number($("f_kill").value),max:Number($("f_max").value),type:"Mobile",joinedCount:oldId?(matches.find(x=>String(x.id)===oldId)?.joinedCount||0):0,updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+if(!id||!data.date||!data.time||data.max<1||data.fee<0||data.win<0||data.kill<0)return alert("সব তথ্য ঠিকভাবে পূরণ করো");
+try{await db.collection("matches").doc(id).set(data,{merge:true});closeModal();await loadData();renderAdmin();alert("Match Saved");}catch(e){alert("Save হয়নি: "+e.message);}
 }
-}
-
 async function editRoom(id){
-if(!isAdmin)return;
-let old={roomId:"",password:""};
-try{
-let s=await db.collection("roomSecrets").doc(String(id)).get();
-if(s.exists)old=s.data();
-}catch(e){}
-openModal("SET ROOM DETAILS",`
-<p>Match #${esc(id)}</p>
-<label class="label">Room ID</label>
-<input class="field" id="roomId" value="${esc(old.roomId||"")}">
-<label class="label">Room Password</label>
-<input class="field" id="roomPass" value="${esc(old.password||"")}">
-<button class="primary" onclick="saveRoom('${id}')">Save Room Details</button>
-`);
+let old={roomId:"",password:""};try{let s=await db.collection("roomSecrets").doc(String(id)).get();if(s.exists)old=s.data();}catch(e){}
+openModal("SET ROOM DETAILS",`<p>Match #${esc(id)}</p><label class="label">Room ID</label><input class="field" id="roomId" value="${esc(old.roomId||"")}"><label class="label">Room Password</label><input class="field" id="roomPass" value="${esc(old.password||"")}"><button class="primary" onclick="saveRoom('${id}')">Save Room Details</button>`);
 }
-
 async function saveRoom(id){
-try{
-await db.collection("roomSecrets").doc(String(id)).set({
-matchId:String(id),
-roomId:$("roomId").value.trim(),
-password:$("roomPass").value.trim(),
-updatedAt:firebase.firestore.FieldValue.serverTimestamp()
-});
-closeModal();
-alert("Room Details Saved");
-}catch(e){
-alert("Save হয়নি: "+e.message);
+try{await db.collection("roomSecrets").doc(String(id)).set({matchId:String(id),roomId:$("roomId").value.trim(),password:$("roomPass").value.trim(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()});closeModal();alert("Room Details Saved");}
+catch(e){alert("Save হয়নি: "+e.message);}
 }
-}
-
 async function deleteMatch(id){
 if(!confirm("এই ম্যাচ Delete করবে?"))return;
-try{
-await db.collection("matches").doc(String(id)).delete();
-await db.collection("roomSecrets").doc(String(id)).delete();
-await loadData();
-renderAdmin();
-}catch(e){
-alert("Delete হয়নি: "+e.message);
+try{await db.collection("matches").doc(String(id)).delete();await db.collection("roomSecrets").doc(String(id)).delete();await loadData();renderAdmin();}
+catch(e){alert("Delete হয়নি: "+e.message);}
 }
-}
-
 async function loadAdminPlayers(){
 try{
 let snap=await db.collection("joins").orderBy("joinedAt","desc").limit(300).get();
-$("adminPlayers").innerHTML=snap.empty?"এখনো কেউ Join করেনি":snap.docs.map(d=>{
-let j=d.data();
-return `<div class="table-row">
-<b>${esc(j.name)}</b> — ${esc(j.mode)} #${esc(j.matchId)}<br>
-<span style="color:#777">${esc(j.email||"Guest")} • ${j.joinedAt?.toDate?j.joinedAt.toDate().toLocaleString():"সময় অপেক্ষমাণ"}</span><br>
-<span class="ok">${esc(j.status||"Joined")}</span>
-</div>`;
-}).join("");
-}catch(e){
-$("adminPlayers").textContent="Player list load হয়নি: "+e.message;
+$("adminPlayers").innerHTML=snap.empty?"এখনো কেউ Join করেনি":snap.docs.map(d=>{let j=d.data();return `<div class="table-row"><b>${esc(j.name)}</b> — ${esc(j.mode)} #${esc(j.matchId)}<br><span style="color:#777">UID: ${esc(j.uid)}<br>${esc(j.email||"Player")}</span><br><button class="light-btn" onclick="useUid('${esc(j.uid)}')">Use UID</button></div>`;}).join("");
+}catch(e){$("adminPlayers").textContent="Player list load হয়নি: "+e.message;}
 }
-}
-
-async function saveNotice(){
-let t=$("adminNotice").value.trim();
+function useUid(uid){$("pointUid").value=uid;window.scrollTo({top:0,behavior:"smooth"});}
+async function changePoints(){
+let uid=$("pointUid").value.trim(),amount=Number($("pointAmount").value);
+if(!isAdmin)return alert("Admin access প্রয়োজন");
+if(!uid||!Number.isFinite(amount)||amount===0)return alert("UID ও Points ঠিকভাবে লিখো");
 try{
-await db.collection("settings").doc("main").set({notice:t},{merge:true});
-$("noticeText").textContent=t;
-localStorage.setItem("nng_notice",t);
-alert("Notice Saved");
-}catch(e){
-alert("Save হয়নি: "+e.message);
+let ref=db.collection("users").doc(uid);
+await db.runTransaction(async tx=>{let s=await tx.get(ref);if(!s.exists)throw Error("Player পাওয়া যায়নি। Player-কে আগে Google Login করতে বলো।");let old=Number(s.data().balance||0),next=old+amount;if(next<0)throw Error("Balance শূন্যের নিচে হতে পারবে না");tx.set(ref,{balance:next,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});});
+$("pointAmount").value="";alert("Points Update Successful");await loadData();loadAdminPlayers();
+}catch(e){alert("Points Update হয়নি: "+e.message);}
 }
+async function saveNotice(){
+let t=$("adminNotice").value.trim();if(!t)return alert("Notice লিখো");
+try{await db.collection("settings").doc("main").set({notice:t},{merge:true});$("noticeText").textContent=t;alert("Notice Saved");}
+catch(e){alert("Save হয়নি: "+e.message);}
 }
-
 async function loadData(){
-let [ms,js]=await Promise.all([
+let [ms,js,us]=await Promise.all([
 db.collection("matches").get(),
-db.collection("joins").where("uid","==",user.uid).get()
+db.collection("joins").where("uid","==",user.uid).get(),
+db.collection("users").doc(user.uid).get()
 ]);
-matches=ms.docs.map(d=>d.data());
-joined=js.docs.map(d=>d.data());
-if(isAdmin){
-let all=await db.collection("settings").doc("main").get();
-if(all.exists&&all.data().notice)$("noticeText").textContent=all.data().notice;
+matches=ms.docs.map(d=>d.data());joined=js.docs.map(d=>d.data());
+if(us.exists){balance=Number(us.data().balance||0);playerName=us.data().name||user.displayName||"Player";}
+else{balance=0;playerName=user.displayName||"Player";await db.collection("users").doc(user.uid).set({uid:user.uid,email:user.email||"",name:playerName,balance:0,createdAt:firebase.firestore.FieldValue.serverTimestamp()});}
+let ns=await db.collection("settings").doc("main").get();
+if(ns.exists&&ns.data().notice)$("noticeText").textContent=ns.data().notice;
+updateProfile();if($("admin").classList.contains("active"))renderAdmin();
 }
-updateProfile();
-if($("admin").classList.contains("active"))renderAdmin();
-}
-
 async function start(){
 try{
-firebase.initializeApp(firebaseConfig);
-auth=firebase.auth();
-db=firebase.firestore();
+firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore();
 auth.onAuthStateChanged(async u=>{
-if(!u){
-try{
-await auth.signInAnonymously();
-}catch(e){
-console.error(e);
-alert("Firebase Anonymous sign-in চালু করো।");
-}
-return;
-}
-user=u;
-isAdmin=!!u.email&&u.email.toLowerCase()===ADMIN_EMAIL;
-try{
-await loadData();
-renderModes();
-if(isAdmin&&location.hash==="#admin")go("admin");
-}catch(e){
-console.error(e);
-alert("Firestore access হয়নি। Firestore Rules সেট করতে হবে।");
-}
+user=u;isAdmin=!!u&&u.email?.toLowerCase()===ADMIN_EMAIL;
+if(!u){balance=0;joined=[];updateProfile();$("headWallet").textContent="🔒 Login";return;}
+try{await loadData();renderModes();if(isAdmin&&location.hash==="#admin")go("admin");}
+catch(e){console.error(e);alert("Firestore access হয়নি। Firestore Rules পরীক্ষা করো: "+e.message);}
 });
-}catch(e){
-console.error(e);
-alert("Firebase config error: "+e.message);
+}catch(e){alert("Firebase config error: "+e.message);}
 }
-}
-
-$("noticeText").textContent=localStorage.getItem("nng_notice")||$("noticeText").textContent;
-renderModes();
-updateProfile();
-start();
+$("noticeText").textContent="📢 NNG TOURNAMENT — Welcome Players! Match Rules মেনে খেলুন।";
+renderModes();start();
 </script>
 </body>
 </html>
