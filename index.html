@@ -75,7 +75,7 @@ try{if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);googleAuth=f
 const ADMIN_EMAIL='nfnirob430@gmail.com';
 const modes=[['BR MATCH','Battle Royale','photo-1542751371-adc38448a05e'],['CS MATCH','Clash Squad','photo-1511512578047-dfb367046420'],['LONE WOLF','Solo Battle','photo-1542751371-adc38448a05e'],['CS 1V1 / 2V2','Custom Room','photo-1511512578047-dfb367046420']];
 let db=JSON.parse(localStorage.getItem('nng_demo_db')||'null')||{users:[],matches:[],joins:[],walletRequests:[],notice:'📢 NNG TOURNAMENT — Welcome Players! Rules মেনে খেলুন।',noticeUrl:'',design:{},results:[]};
-let current=null,admin=false,modeNow='BR',shown=5,loginMode='email';
+db.design=db.design||{};db.noticeUrl=db.noticeUrl||'';let current=null,admin=false,modeNow='BR',shown=5,loginMode='email';
 const $=id=>document.getElementById(id),save=()=>localStorage.setItem('nng_demo_db',JSON.stringify(db));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function loginTab(m){loginMode=m;$('emailTab').classList.toggle('chosen',m==='email');$('phoneTab').classList.toggle('chosen',m==='phone');$('loginIdLabel').textContent=m==='email'?'Gmail':'Mobile Number';$('loginId').placeholder=m==='email'?'name@example.com':'01XXXXXXXXX'}
@@ -102,8 +102,8 @@ async function signInGoogle(){
 }
 function signUp(){let id=$('loginId').value.trim(),pass=$('loginPass').value;if(!id||pass.length<6)return alert('তথ্য দিন; Password কমপক্ষে ৬ অক্ষরের হতে হবে।');if(db.users.some(u=>u.id===id))return alert('এই অ্যাকাউন্ট আগে আছে।');let u={id,pass,name:id.split('@')[0],balance:0,uid:'NNG'+Date.now(),won:0};db.users.push(u);save();current=u;afterLogin()}
 function signIn(){let id=$('loginId').value.trim(),pass=$('loginPass').value;if(!id||!pass)return alert('Login তথ্য দিন।');let u=db.users.find(x=>x.id===id&&x.pass===pass);if(!u){if(id.toLowerCase()===ADMIN_EMAIL.toLowerCase()&&pass==='admin123'){current={id:ADMIN_EMAIL,name:'Admin',balance:0,uid:'ADMIN'};admin=true;afterLogin();return}return alert('অ্যাকাউন্ট পাওয়া যায়নি। আগে Create Account করুন।')}current=u;admin=u.id.toLowerCase()===ADMIN_EMAIL.toLowerCase();afterLogin()}
-function afterLogin(){$('loginPage').classList.remove('active');$('loginPage').classList.add('hidden');$('appHeader').classList.remove('hidden');$('mainApp').classList.remove('hidden');$('bottomNav').classList.remove('hidden');applyHomeDesign();updateProfile();go('home');if(!sessionStorage.getItem('nng_notice_seen')){sessionStorage.setItem('nng_notice_seen','1');openModal('OFFICIAL NOTICE & UPDATES',`<div class="notice-list"><b>📢 Official Notice & Updates</b><p>১. Tournament Rules ভালোভাবে পড়ে Join করুন।</p><p>২. Match Join Request পাঠানোর পর Admin Approval-এর জন্য অপেক্ষা করুন।</p><p>৩. অন্য Player-এর ব্যক্তিগত তথ্য দেখা যাবে না।</p><p>৪. Room ID ও Password শুধু অনুমোদিত Player দেখতে পারবে।</p><p>৫. এই সংস্করণের Wallet শুধু Demo Credit ব্যবহার করে।</p><button class="primary" onclick="closeModal()">GOT IT</button></div>`)}}
-function logout(){current=null;admin=false;$('mainApp').classList.add('hidden');$('appHeader').classList.add('hidden');$('bottomNav').classList.add('hidden');$('loginPage').classList.remove('hidden');$('loginPage').classList.add('active')}
+function afterLogin(){if(current){localStorage.setItem('nng_logged_uid',current.uid||current.id);localStorage.setItem('nng_logged_id',current.id)}$('loginPage').classList.remove('active');$('loginPage').classList.add('hidden');$('appHeader').classList.remove('hidden');$('mainApp').classList.remove('hidden');$('bottomNav').classList.remove('hidden');applyHomeDesign();updateProfile();go('home');if(!sessionStorage.getItem('nng_notice_seen')){sessionStorage.setItem('nng_notice_seen','1');openModal('OFFICIAL NOTICE & UPDATES',`<div class="notice-list"><b>📢 Official Notice & Updates</b><p>১. Tournament Rules ভালোভাবে পড়ে Join করুন।</p><p>২. Match Join Request পাঠানোর পর Admin Approval-এর জন্য অপেক্ষা করুন।</p><p>৩. অন্য Player-এর ব্যক্তিগত তথ্য দেখা যাবে না।</p><p>৪. Room ID ও Password শুধু অনুমোদিত Player দেখতে পারবে।</p><p>৫. এই সংস্করণের Wallet শুধু Demo Credit ব্যবহার করে।</p><button class="primary" onclick="closeModal()">GOT IT</button></div>`)}}
+function logout(){localStorage.removeItem('nng_logged_uid');localStorage.removeItem('nng_logged_id');current=null;admin=false;$('mainApp').classList.add('hidden');$('appHeader').classList.add('hidden');$('bottomNav').classList.add('hidden');$('loginPage').classList.remove('hidden');$('loginPage').classList.add('active')}
 function go(p){document.querySelectorAll('main .page').forEach(x=>x.classList.remove('active'));$(p).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.p===p));if(p==='profile')updateProfile();if(p==='myMatches')renderMy();if(p==='admin')renderAdmin()}
 function updateProfile(){if(!current)return;$('headBalance').textContent='৳ '+Number(current.balance||0).toFixed(2);$('profileName').textContent=current.name;$('profileEmail').textContent=current.id+' • '+current.uid;$('balance').textContent='৳ '+Number(current.balance||0).toFixed(2);$('walletBalance').textContent=$('balance').textContent;$('played').textContent=db.joins.filter(j=>j.uid===current.uid&&j.status==='Approved').length;$('won').textContent=current.won||0}
 function modeImageKey(i){return 'mode_'+i}
@@ -164,6 +164,18 @@ function rejectJoin(id){let j=db.joins.find(x=>x.id===id);j.status='Rejected';sa
 function processWallet(id,yes){let w=db.walletRequests.find(x=>x.id===id);if(w.status!=='Pending')return;let u=db.users.find(x=>x.uid===w.uid);if(yes&&w.type==='deposit')u.balance+=w.amount;else if(yes&&w.type==='withdraw'){if(u.balance<w.amount)return alert('Insufficient demo credits');u.balance-=w.amount}w.status=yes?'Approved':'Rejected';save();renderAdmin();if(current.uid===w.uid)updateProfile()}
 function saveNotice(){db.notice=$('noticeInput').value.trim();if(!db.notice)return alert('Notice লিখুন');save();$('homeNotice').textContent=db.notice;alert('Notice saved')}
 function openModal(t,h){$('modalTitle').textContent=t;$('modalBody').innerHTML=h;$('modal').classList.add('show')}function closeModal(){$('modal').classList.remove('show')}
+// Restore the last locally authenticated demo account after page refresh/reopen.
+(function restoreLogin(){
+ const savedId=localStorage.getItem('nng_logged_id');
+ const savedUid=localStorage.getItem('nng_logged_uid');
+ if(!savedId||!savedUid)return;
+ const u=db.users.find(x=>x.id===savedId&&(x.uid===savedUid||x.id===savedUid));
+ if(u){current=u;admin=u.id.toLowerCase()===ADMIN_EMAIL.toLowerCase();afterLogin();return;}
+ if(savedId.toLowerCase()===ADMIN_EMAIL.toLowerCase()&&savedUid==='ADMIN'){
+  current={id:ADMIN_EMAIL,name:'Admin',balance:0,uid:'ADMIN'};admin=true;afterLogin();
+ }
+})();
+
 </script><!-- Google Login setup: Firebase Console > Authentication > Sign-in method > Google enable করুন;
      Authentication > Settings > Authorized domains-এ আপনার hosting domain যোগ করুন.
      Popup account chooser-এ prompt=select_account ব্যবহার করা হয়েছে. -->
