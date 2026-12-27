@@ -12,10 +12,10 @@ header{height:68px;background:white;display:flex;align-items:center;justify-cont
 .login-wrap{max-width:440px;margin:7vh auto;padding:20px}.login-logo{text-align:center;font-size:25px;font-weight:1000;color:var(--p);margin-bottom:18px}.tabs{display:flex;gap:7px;margin:10px 0}.tabs button{flex:1}.tabs .chosen{background:var(--p);color:white}.modal{display:none;position:fixed;inset:0;background:#0008;z-index:20;align-items:center;justify-content:center;padding:14px}.modal.show{display:flex}.modalbox{background:white;width:100%;max-width:440px;max-height:90vh;overflow:auto;border-radius:16px}.modalhead{background:linear-gradient(90deg,var(--p),#a24bea);color:white;padding:14px;font-weight:900;display:flex;justify-content:space-between}.modalbody{padding:16px}.notice-list{line-height:1.65}.profilehead{background:linear-gradient(120deg,#7626d6,var(--d));color:white;text-align:center;margin:-13px -13px 14px;padding:24px 10px;border-radius:0 0 18px 18px}.avatar{width:65px;height:65px;border-radius:50%;background:white;color:var(--p);display:grid;place-items:center;font-size:30px;margin:auto auto 8px}.adminhead{background:#1d1531;color:white;border-radius:14px;padding:15px}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.admin-stat{background:white;border:1px solid var(--line);border-radius:11px;padding:12px;font-size:11px;color:#777}.admin-stat b{display:block;color:var(--ink);font-size:22px;margin-top:5px}.admin-tabs{display:flex;gap:6px;overflow:auto;margin:12px 0}.admin-tabs button{white-space:nowrap;background:#eee5fa;color:#52238f}.admin-tabs button.on{background:var(--p);color:white}.small{font-size:11px;color:#777;text-align:center;line-height:1.5}.tag{font-size:11px;background:#fff2d6;color:#93510c;padding:5px 8px;border-radius:20px}.actions{display:flex;gap:7px;flex-wrap:wrap}.actions button{flex:1}
 </style></head>
 <body>
-<header id="appHeader" class="hidden"><div class="brand"><span>NNG</span>NNG TOURNAMENT</div><div class="wallet-pill" id="headBalance">৳ 0.00</div></header>
+<header id="appHeader" class="hidden"><div class="brand"><span id="brandLogoMark">NNG</span>NNG TOURNAMENT</div><div class="wallet-pill" id="headBalance">৳ 0.00</div></header>
 
 <section id="loginPage" class="page active">
-<div class="login-wrap"><div class="login-logo">🏆 NNG TOURNAMENT</div>
+<div class="login-wrap"><div class="login-logo"><img id="loginBrandLogo" alt="NNG Logo" style="width:58px;height:58px;object-fit:contain;vertical-align:middle;margin-right:8px">🏆 NNG TOURNAMENT</div>
 <div class="card"><h2 style="text-align:center">Welcome Player</h2><p class="small">অ্যাকাউন্টে প্রবেশ করুন অথবা নতুন অ্যাকাউন্ট তৈরি করুন।</p>
 <div class="tabs"><button id="emailTab" class="soft chosen" onclick="loginTab('email')">Email</button><button id="phoneTab" class="soft" onclick="loginTab('phone')">Mobile</button></div>
 <label class="label" id="loginIdLabel">Gmail</label><input class="field" id="loginId" placeholder="name@example.com">
@@ -27,8 +27,8 @@ header{height:68px;background:white;display:flex;align-items:center;justify-cont
 
 <main id="mainApp" class="hidden">
 <section id="home" class="page active">
-<img class="hero" src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1200" alt="Gaming banner">
-<div class="notice" id="homeNotice">📢 NNG TOURNAMENT — Welcome Players! Rules মেনে খেলুন।</div>
+<img class="hero" id="homeBanner" src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1200" alt="Gaming banner">
+<a id="noticeLink" class="notice" href="#" target="_blank" rel="noopener" style="display:block;text-decoration:none"><span id="homeNotice">📢 NNG TOURNAMENT — Welcome Players! Rules মেনে খেলুন।</span></a>
 <div class="title">🔥 TOURNAMENT MATCHES</div><div class="grid" id="modeGrid"></div>
 </section>
 <section id="matches" class="page"><div class="row"><button class="soft" onclick="go('home')">‹ Back</button><b id="matchTitle">Matches</b></div><div id="matchList"></div><button id="moreBtn" class="soft" style="width:100%" onclick="showMore()">Load More</button></section>
@@ -40,12 +40,18 @@ header{height:68px;background:white;display:flex;align-items:center;justify-cont
 <section id="admin" class="page">
 <div class="adminhead"><small>NNG TOURNAMENT / CONTROL CENTER</small><h2>ADMIN PANEL</h2><div id="adminEmail"></div></div>
 <div class="admin-grid" style="margin-top:10px"><div class="admin-stat">TOTAL PLAYERS<b id="aPlayers">0</b></div><div class="admin-stat">TOTAL MATCHES<b id="aMatches">0</b></div><div class="admin-stat">JOIN REQUESTS<b id="aRequests">0</b></div><div class="admin-stat">APPROVED JOINS<b id="aJoined">0</b></div><div class="admin-stat">VIRTUAL CREDITS<b id="aCredits">0</b></div><div class="admin-stat">PENDING REQUESTS<b id="aPending">0</b></div></div>
-<div class="admin-tabs"><button class="on" onclick="adminTab('admMatches',this)">Matches</button><button onclick="adminTab('admRequests',this)">Join Requests</button><button onclick="adminTab('admPlayers',this)">Players</button><button onclick="adminTab('admWallet',this)">Wallet</button><button onclick="adminTab('admSettings',this)">Notice</button></div>
+<div class="admin-tabs"><button class="on" onclick="adminTab('admMatches',this)">Matches</button><button onclick="adminTab('admRequests',this)">Join Requests</button><button onclick="adminTab('admPlayers',this)">Players</button><button onclick="adminTab('admWallet',this)">Wallet</button><button onclick="adminTab('admSettings',this)">Notice & Images</button></div>
 <div id="admMatches"><button class="primary" onclick="editMatch()">＋ Add New Match</button><div id="adminMatchList"></div></div>
 <div id="admRequests" class="hidden"><div id="requestList"></div></div>
 <div id="admPlayers" class="hidden"><div id="playerList"></div></div>
 <div id="admWallet" class="hidden"><div id="walletRequests"></div></div>
-<div id="admSettings" class="hidden"><label class="label">Notice Text</label><textarea class="field" id="noticeInput" rows="4"></textarea><button class="primary" onclick="saveNotice()">Save Notice</button></div>
+<div id="admSettings" class="hidden">
+<label class="label">Notice Text</label><textarea class="field" id="noticeInput" rows="3"></textarea>
+<label class="label">Notice Link (ঐচ্ছিক)</label><input class="field" id="noticeUrlInput" type="url" placeholder="https://example.com">
+<hr><h3>Home Page Images</h3><div id="imageSettings"></div>
+<button class="primary" onclick="saveHomeDesign()">Save Notice & Images</button>
+<p class="small">ছবি URL বসাতে পারো অথবা ফোন থেকে ছবি Upload করতে পারো। Upload করা ছবি এই ডিভাইসের LocalStorage-এ থাকবে; অন্য ডিভাইসে দেখাতে অনলাইন image URL/hosting ব্যবহার করো।</p>
+</div>
 <button class="soft" style="width:100%;margin-top:15px" onclick="go('profile')">Back to Profile</button>
 </section>
 </main>
@@ -68,7 +74,7 @@ let googleAuth=null;
 try{if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);googleAuth=firebase.auth();}catch(e){console.error("Firebase Auth init:",e);}
 const ADMIN_EMAIL='nfnirob430@gmail.com';
 const modes=[['BR MATCH','Battle Royale','photo-1542751371-adc38448a05e'],['CS MATCH','Clash Squad','photo-1511512578047-dfb367046420'],['LONE WOLF','Solo Battle','photo-1542751371-adc38448a05e'],['CS 1V1 / 2V2','Custom Room','photo-1511512578047-dfb367046420']];
-let db=JSON.parse(localStorage.getItem('nng_demo_db')||'null')||{users:[],matches:[],joins:[],walletRequests:[],notice:'📢 NNG TOURNAMENT — Welcome Players! Rules মেনে খেলুন।',results:[]};
+let db=JSON.parse(localStorage.getItem('nng_demo_db')||'null')||{users:[],matches:[],joins:[],walletRequests:[],notice:'📢 NNG TOURNAMENT — Welcome Players! Rules মেনে খেলুন।',noticeUrl:'',design:{},results:[]};
 let current=null,admin=false,modeNow='BR',shown=5,loginMode='email';
 const $=id=>document.getElementById(id),save=()=>localStorage.setItem('nng_demo_db',JSON.stringify(db));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -96,11 +102,38 @@ async function signInGoogle(){
 }
 function signUp(){let id=$('loginId').value.trim(),pass=$('loginPass').value;if(!id||pass.length<6)return alert('তথ্য দিন; Password কমপক্ষে ৬ অক্ষরের হতে হবে।');if(db.users.some(u=>u.id===id))return alert('এই অ্যাকাউন্ট আগে আছে।');let u={id,pass,name:id.split('@')[0],balance:0,uid:'NNG'+Date.now(),won:0};db.users.push(u);save();current=u;afterLogin()}
 function signIn(){let id=$('loginId').value.trim(),pass=$('loginPass').value;if(!id||!pass)return alert('Login তথ্য দিন।');let u=db.users.find(x=>x.id===id&&x.pass===pass);if(!u){if(id.toLowerCase()===ADMIN_EMAIL.toLowerCase()&&pass==='admin123'){current={id:ADMIN_EMAIL,name:'Admin',balance:0,uid:'ADMIN'};admin=true;afterLogin();return}return alert('অ্যাকাউন্ট পাওয়া যায়নি। আগে Create Account করুন।')}current=u;admin=u.id.toLowerCase()===ADMIN_EMAIL.toLowerCase();afterLogin()}
-function afterLogin(){$('loginPage').classList.remove('active');$('loginPage').classList.add('hidden');$('appHeader').classList.remove('hidden');$('mainApp').classList.remove('hidden');$('bottomNav').classList.remove('hidden');$('homeNotice').textContent=db.notice;renderModes();updateProfile();go('home');if(!sessionStorage.getItem('nng_notice_seen')){sessionStorage.setItem('nng_notice_seen','1');openModal('OFFICIAL NOTICE & UPDATES',`<div class="notice-list"><b>📢 Official Notice & Updates</b><p>১. Tournament Rules ভালোভাবে পড়ে Join করুন।</p><p>২. Match Join Request পাঠানোর পর Admin Approval-এর জন্য অপেক্ষা করুন।</p><p>৩. অন্য Player-এর ব্যক্তিগত তথ্য দেখা যাবে না।</p><p>৪. Room ID ও Password শুধু অনুমোদিত Player দেখতে পারবে।</p><p>৫. এই সংস্করণের Wallet শুধু Demo Credit ব্যবহার করে।</p><button class="primary" onclick="closeModal()">GOT IT</button></div>`)}}
+function afterLogin(){$('loginPage').classList.remove('active');$('loginPage').classList.add('hidden');$('appHeader').classList.remove('hidden');$('mainApp').classList.remove('hidden');$('bottomNav').classList.remove('hidden');applyHomeDesign();updateProfile();go('home');if(!sessionStorage.getItem('nng_notice_seen')){sessionStorage.setItem('nng_notice_seen','1');openModal('OFFICIAL NOTICE & UPDATES',`<div class="notice-list"><b>📢 Official Notice & Updates</b><p>১. Tournament Rules ভালোভাবে পড়ে Join করুন।</p><p>২. Match Join Request পাঠানোর পর Admin Approval-এর জন্য অপেক্ষা করুন।</p><p>৩. অন্য Player-এর ব্যক্তিগত তথ্য দেখা যাবে না।</p><p>৪. Room ID ও Password শুধু অনুমোদিত Player দেখতে পারবে।</p><p>৫. এই সংস্করণের Wallet শুধু Demo Credit ব্যবহার করে।</p><button class="primary" onclick="closeModal()">GOT IT</button></div>`)}}
 function logout(){current=null;admin=false;$('mainApp').classList.add('hidden');$('appHeader').classList.add('hidden');$('bottomNav').classList.add('hidden');$('loginPage').classList.remove('hidden');$('loginPage').classList.add('active')}
 function go(p){document.querySelectorAll('main .page').forEach(x=>x.classList.remove('active'));$(p).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.p===p));if(p==='profile')updateProfile();if(p==='myMatches')renderMy();if(p==='admin')renderAdmin()}
 function updateProfile(){if(!current)return;$('headBalance').textContent='৳ '+Number(current.balance||0).toFixed(2);$('profileName').textContent=current.name;$('profileEmail').textContent=current.id+' • '+current.uid;$('balance').textContent='৳ '+Number(current.balance||0).toFixed(2);$('walletBalance').textContent=$('balance').textContent;$('played').textContent=db.joins.filter(j=>j.uid===current.uid&&j.status==='Approved').length;$('won').textContent=current.won||0}
-function renderModes(){$('modeGrid').innerHTML=modes.map(m=>`<div class="mode" onclick="openMode('${m[0]}')"><img src="https://images.unsplash.com/${m[2]}?w=600&q=80"><div>${m[0]}<div class="muted">${m[1]}</div></div></div>`).join('')}
+function modeImageKey(i){return 'mode_'+i}
+function getModeImage(i){return db.design?.[modeImageKey(i)]||('https://images.unsplash.com/'+modes[i][2]+'?w=600&q=80')}
+function renderModes(){$('modeGrid').innerHTML=modes.map((m,i)=>`<div class="mode" onclick="openMode('${m[0]}')"><img src="${esc(getModeImage(i))}"><div>${m[0]}<div class="muted">${m[1]}</div></div></div>`).join('')}
+function applyHomeDesign(){
+ $('homeBanner').src=db.design?.banner||'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1200';
+ const logo=db.design?.logo||'';
+ $('brandLogoMark').innerHTML=logo?`<img src="${esc(logo)}" style="width:100%;height:100%;object-fit:contain">`:'NNG';
+ $('loginBrandLogo').src=logo; $('loginBrandLogo').style.display=logo?'inline-block':'none';
+ $('homeNotice').textContent=db.notice||'';
+ const a=$('noticeLink');a.href=db.noticeUrl||'#';a.style.pointerEvents=db.noticeUrl?'auto':'none';
+ renderModes();
+}
+function imageSettingsMarkup(){
+ const names=['Logo','Top Banner','BR MATCH','CLASH SQUAD','LONE WOLF','CS 1V1 / 2V2'];
+ const keys=['logo','banner','mode_0','mode_1','mode_2','mode_3'];
+ return names.map((name,i)=>`<div class="card"><b>${name}</b><label class="label">Image URL</label><input class="field" id="imgUrl_${keys[i]}" placeholder="https://..." value="${esc(db.design?.[keys[i]]||'')}"><label class="label">অথবা ফোন থেকে ছবি Upload</label><input class="field" type="file" accept="image/*" onchange="uploadDesignImage('${keys[i]}',this)"><img id="preview_${keys[i]}" src="${esc(db.design?.[keys[i]]||(i===1?'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1200':(i>1?getModeImage(i-2):'')))}" style="width:100%;max-height:110px;object-fit:cover;border-radius:9px;margin-top:7px"></div>`).join('');
+}
+function uploadDesignImage(key,input){
+ const f=input.files&&input.files[0];if(!f)return;
+ if(f.size>1500000)return alert('ছবিটি 1.5MB-এর ছোট করে Upload করুন।');
+ const r=new FileReader();r.onload=()=>{db.design=db.design||{};db.design[key]=r.result;$('preview_'+key).src=r.result;$('imgUrl_'+key).value='';};r.readAsDataURL(f);
+}
+function saveHomeDesign(){
+ db.design=db.design||{};
+ ['logo','banner','mode_0','mode_1','mode_2','mode_3'].forEach(k=>{const v=$('imgUrl_'+k).value.trim();if(v)db.design[k]=v;});
+ db.notice=$('noticeInput').value.trim()||db.notice;db.noticeUrl=$('noticeUrlInput').value.trim();
+ save();applyHomeDesign();alert('Notice ও Home Page Images Save হয়েছে।');
+}
 function openMode(m){modeNow=m;shown=5;$('matchTitle').textContent=m+' MATCHES';renderMatches();go('matches')}
 function filtered(){return db.matches.filter(m=>m.mode.startsWith(modeNow.startsWith('BR')?'BR':modeNow.startsWith('CS')?'CS':modeNow==='LONE WOLF'?'LONE':'OTHER'))}
 function renderMatches(){let list=filtered();$('matchList').innerHTML=list.slice(0,shown).map(m=>{let joined=db.joins.some(j=>j.matchId===m.id&&j.uid===current.uid);let pct=Math.min(100,(m.count||0)/m.max*100);return `<div class="card"><div class="row"><b>${esc(m.mode)} • #${esc(m.id)}</b><span class="tag">${esc(m.date)} ${esc(m.time)}</span></div><div class="stats"><div class="stat">WIN PRIZE<b>${m.prize} Credits</b></div><div class="stat">PER KILL<b>${m.kill} Credits</b></div><div class="stat">ENTRY<b>${m.fee} Credits</b></div></div><div class="row"><small>${esc(m.map)} • ${m.count||0}/${m.max} Players</small><small>${m.max-(m.count||0)} spots left</small></div><div class="bar"><span style="width:${pct}%"></span></div><button class="primary" onclick="requestJoin('${m.id}')" ${joined?'disabled':''}>${joined?'REQUEST SENT':'JOIN MATCH'}</button><div class="actions"><button class="soft" onclick="roomDetails('${m.id}')">🔑 Room Details</button><button class="soft" onclick="prizeDetails('${m.id}')">🏆 Prize Details</button></div></div>`}).join('')||'<div class="card">এই ক্যাটাগরিতে ম্যাচ নেই।</div>';$('moreBtn').classList.toggle('hidden',shown>=list.length)}
@@ -120,7 +153,7 @@ function renderAdmin(){if(!admin)return;$('adminEmail').textContent=current.id;$
 $('adminMatchList').innerHTML=db.matches.map(m=>`<div class="card"><b>${esc(m.mode)} #${m.id}</b><p>${m.date} • ${m.time} • ${m.count||0}/${m.max}</p><div class="actions"><button class="soft" onclick="editMatch('${m.id}')">Edit</button><button class="soft" onclick="editRoom('${m.id}')">Set Room</button><button class="danger" onclick="deleteMatch('${m.id}')">Delete</button></div></div>`).join('')||'কোনো ম্যাচ নেই';
 $('requestList').innerHTML=db.joins.map(j=>`<div class="card"><b>${esc(j.name)}</b><p>UID: ${esc(j.uid)} • Match #${j.matchId}</p><p>Status: ${j.status}</p>${j.status==='Pending'?`<div class="actions"><button class="primary" onclick="approveJoin('${j.id}')">Approve</button><button class="danger" onclick="rejectJoin('${j.id}')">Reject</button></div>`:''}</div>`).join('')||'কোনো Request নেই';
 $('playerList').innerHTML=db.users.map(u=>`<div class="card"><b>${esc(u.name)}</b><p>${esc(u.id)}<br>UID: ${u.uid}<br>Demo Credit: ${u.balance}</p></div>`).join('')||'কোনো Player নেই';
-$('walletRequests').innerHTML=db.walletRequests.map(w=>`<div class="card"><b>${w.type.toUpperCase()} • ${w.amount} Demo Credits</b><p>${esc(w.name)} • ${w.uid}</p><p>${w.status}</p>${w.status==='Pending'?`<div class="actions"><button class="primary" onclick="processWallet('${w.id}',true)">Approve</button><button class="danger" onclick="processWallet('${w.id}',false)">Reject</button></div>`:''}</div>`).join('')||'কোনো request নেই';$('noticeInput').value=db.notice}
+$('walletRequests').innerHTML=db.walletRequests.map(w=>`<div class="card"><b>${w.type.toUpperCase()} • ${w.amount} Demo Credits</b><p>${esc(w.name)} • ${w.uid}</p><p>${w.status}</p>${w.status==='Pending'?`<div class="actions"><button class="primary" onclick="processWallet('${w.id}',true)">Approve</button><button class="danger" onclick="processWallet('${w.id}',false)">Reject</button></div>`:''}</div>`).join('')||'কোনো request নেই';$('noticeInput').value=db.notice;$('noticeUrlInput').value=db.noticeUrl||'';$('imageSettings').innerHTML=imageSettingsMarkup()}
 function editMatch(id){let m=id?db.matches.find(x=>x.id===id):{id:String(Date.now()).slice(-6),mode:'BR Solo',map:'Bermuda',date:new Date().toISOString().slice(0,10),time:'08:30 PM',fee:0,prize:0,kill:0,max:50,count:0,room:'',password:''};openModal(id?'EDIT MATCH':'ADD MATCH',`<label class="label">Match ID</label><input class="field" id="mId" value="${m.id}" ${id?'readonly':''}><label class="label">Mode</label><select class="field" id="mMode">${['BR Solo','BR Duo','BR Squad','CS 1v1','CS 2v2','LONE WOLF'].map(x=>`<option ${x===m.mode?'selected':''}>${x}</option>`).join('')}</select><label class="label">Map</label><input class="field" id="mMap" value="${m.map}"><label class="label">Date</label><input class="field" id="mDate" type="date" value="${m.date}"><label class="label">Time</label><input class="field" id="mTime" value="${m.time}"><label class="label">Entry Credits</label><input class="field" id="mFee" type="number" min="0" value="${m.fee}"><label class="label">Prize Credits</label><input class="field" id="mPrize" type="number" min="0" value="${m.prize}"><label class="label">Per Kill Credits</label><input class="field" id="mKill" type="number" min="0" value="${m.kill}"><label class="label">Maximum Players</label><input class="field" id="mMax" type="number" min="1" value="${m.max}"><button class="primary" onclick="saveMatch('${id||''}')">Save Match</button>`)}
 function saveMatch(old){let id=$('mId').value.trim(),oldm=db.matches.find(x=>x.id===old);let m={id,mode:$('mMode').value,map:$('mMap').value,date:$('mDate').value,time:$('mTime').value,fee:Number($('mFee').value),prize:Number($('mPrize').value),kill:Number($('mKill').value),max:Number($('mMax').value),count:oldm?.count||0,room:oldm?.room||'',password:oldm?.password||''};if(!id||!m.date||!m.time||m.max<1||m.fee<0||m.prize<0||m.kill<0)return alert('সব তথ্য সঠিকভাবে দিন');if(old){db.matches=db.matches.map(x=>x.id===old?m:x)}else db.matches.push(m);save();closeModal();renderAdmin()}
 function editRoom(id){let m=db.matches.find(x=>x.id===id);openModal('SET ROOM DETAILS',`<label class="label">Room ID</label><input class="field" id="roomId" value="${esc(m.room)}"><label class="label">Password</label><input class="field" id="roomPass" value="${esc(m.password)}"><button class="primary" onclick="saveRoom('${id}')">Save</button>`)}
