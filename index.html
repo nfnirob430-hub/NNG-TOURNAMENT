@@ -12,6 +12,42 @@ header{height:68px;background:white;display:flex;align-items:center;justify-cont
 .login-wrap{max-width:440px;margin:7vh auto;padding:20px}.login-logo{text-align:center;font-size:25px;font-weight:1000;color:var(--p);margin-bottom:18px}.tabs{display:flex;gap:7px;margin:10px 0}.tabs button{flex:1}.tabs .chosen{background:var(--p);color:white}.modal{display:none;position:fixed;inset:0;background:#0008;z-index:20;align-items:center;justify-content:center;padding:14px}.modal.show{display:flex}.modalbox{background:white;width:100%;max-width:440px;max-height:90vh;overflow:auto;border-radius:16px}.modalhead{background:linear-gradient(90deg,var(--p),#a24bea);color:white;padding:14px;font-weight:900;display:flex;justify-content:space-between}.modalbody{padding:16px}.notice-list{line-height:1.65}.profilehead{background:linear-gradient(120deg,#7626d6,var(--d));color:white;text-align:center;margin:-13px -13px 14px;padding:24px 10px;border-radius:0 0 18px 18px}.avatar{width:65px;height:65px;border-radius:50%;background:white;color:var(--p);display:grid;place-items:center;font-size:30px;margin:auto auto 8px}.adminhead{background:#1d1531;color:white;border-radius:14px;padding:15px}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.admin-stat{background:white;border:1px solid var(--line);border-radius:11px;padding:12px;font-size:11px;color:#777}.admin-stat b{display:block;color:var(--ink);font-size:22px;margin-top:5px}.admin-tabs{display:flex;gap:6px;overflow:auto;margin:12px 0}.admin-tabs button{white-space:nowrap;background:#eee5fa;color:#52238f}.admin-tabs button.on{background:var(--p);color:white}.small{font-size:11px;color:#777;text-align:center;line-height:1.5}.tag{font-size:11px;background:#fff2d6;color:#93510c;padding:5px 8px;border-radius:20px}.actions{display:flex;gap:7px;flex-wrap:wrap}.actions button{flex:1}
 </style></head>
 <body>
+ <!-- Floating Support Buttons -->
+<style>
+.support-box{
+ position:fixed;
+ right:14px;
+ bottom:90px;
+ z-index:999;
+ display:flex;
+ flex-direction:column;
+ gap:12px;
+}
+.support-btn{
+ width:52px;
+ height:52px;
+ border-radius:50%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ color:white;
+ font-size:25px;
+ text-decoration:none;
+ box-shadow:0 4px 12px #0003;
+}
+.telegram{background:#229ED9}
+.whatsapp{background:#25D366}
+</style>
+
+<div class="support-box">
+ <a class="support-btn telegram"
+ href="https://t.me/nngtunment"
+ target="_blank">✈</a>
+
+ <a class="support-btn whatsapp"
+ href="https://wa.me/8801401422041"
+ target="_blank">☏</a>
+</div>
 <header id="appHeader" class="hidden"><div class="brand"><span id="brandLogoMark">NNG</span>NNG TOURNAMENT</div><div class="wallet-pill" id="headBalance">৳ 0.00</div></header>
 
 <section id="loginPage" class="page active">
