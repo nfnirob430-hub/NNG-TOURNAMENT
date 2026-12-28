@@ -118,24 +118,38 @@ function countdown(m){let x=startTime(m)-Date.now();if(!Number.isFinite(x))retur
 function renderMatches(){if(!current)return;let list=filtered();$("matchList").innerHTML=list.map(m=>{let j=joins.find(x=>x.matchId===m.id&&x.uid===current.uid);let pct=m.max?Math.min(100,(m.count||0)/m.max*100):0;return `<div class="card"><div class="row"><b>${esc(m.mode)} • #${esc(m.id)}</b><span class="tag">${esc(m.date)} ${esc(m.time)}</span></div><div class="timer-box">${countdown(m)}</div><div class="stats"><div class="stat">PRIZE<b>${money(m.prize)}</b></div><div class="stat">PER KILL<b>${money(m.kill)}</b></div><div class="stat">ENTRY<b>${money(m.fee)}</b></div></div><div class="row"><small>${esc(m.map)} • ${m.count||0}/${m.max} Players</small><small>${Math.max(0,m.max-(m.count||0))} spots left</small></div><div class="bar"><span style="width:${pct}%"></span></div><button class="primary" onclick="requestJoin('${m.id}')" ${j?"disabled":""}>${j?esc(j.status):"JOIN MATCH"}</button><div class="actions"><button class="soft" onclick="roomDetails('${m.id}')">🔑 Room Details</button><button class="soft" onclick="prizeDetails('${m.id}')">🏆 Prize Details</button></div></div>`}).join("")||'<div class="card">এই ক্যাটাগরিতে ম্যাচ নেই।</div>'}
 async function requestJoin(id){
  const m=matches.find(x=>x.id===id);
- if(!m)return;
- const ref=db.collection("joins").doc(id+"_"+current.uid);
- if((currentData.balance||0)<m.fee)return alert("পর্যাপ্ত ভার্চুয়াল ৳ নেই।");
- if((m.count||0)>=m.max)return alert("Match Full");
- if(!confirm("Join Request পাঠাবেন?"))return;
+ if(!m||!current)return;
+ const joinRef=db.collection("joins").doc(id+"_"+current.uid);
+ const userRef=db.collection("users").doc(current.uid);
+ const matchRef=db.collection("matches").doc(id);
+ if(!confirm("আপনি কি এই ম্যাচে Join করতে চান?"))return;
  try{
-  const existing=await ref.get();
-  if(existing.exists)return alert("আপনি এই ম্যাচে আগেই Join Request পাঠিয়েছেন।");
-  await ref.set({
-   matchId:id,
-   uid:current.uid,
-   name:currentData.name||current.displayName||"Player",
-   status:"Pending",
-   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  await db.runTransaction(async tx=>{
+   const joinSnap=await tx.get(joinRef);
+   if(joinSnap.exists)throw new Error("আপনি এই ম্যাচে আগেই Join করেছেন।");
+   const userSnap=await tx.get(userRef);
+   const matchSnap=await tx.get(matchRef);
+   if(!userSnap.exists)throw new Error("Player account পাওয়া যায়নি।");
+   if(!matchSnap.exists)throw new Error("ম্যাচটি আর পাওয়া যাচ্ছে না।");
+   const balance=Number(userSnap.data().balance||0);
+   const fee=Number(matchSnap.data().fee||0);
+   const count=Number(matchSnap.data().count||0);
+   const max=Number(matchSnap.data().max||0);
+   if(balance<fee)throw new Error("আপনার Wallet-এ পর্যাপ্ত ৳ নেই। আগে Balance যোগ করুন।");
+   if(max<1||count>=max)throw new Error("দুঃখিত, Match Full।");
+   tx.set(joinRef,{
+    matchId:id,
+    uid:current.uid,
+    name:userSnap.data().name||current.displayName||"Player",
+    status:"Approved",
+    createdAt:firebase.firestore.FieldValue.serverTimestamp()
+   });
+   tx.update(userRef,{balance:firebase.firestore.FieldValue.increment(-fee)});
+   tx.update(matchRef,{count:firebase.firestore.FieldValue.increment(1)});
   });
-  alert("Request জমা হয়েছে। Admin Approval-এর জন্য অপেক্ষা করুন।");
+  alert("অভিনন্দন! আপনি ম্যাচে Auto Join হয়েছেন। Entry Fee কেটে নেওয়া হয়েছে।");
  }catch(e){
-  alert("Request হয়নি: "+e.message);
+  alert("Join হয়নি: "+(e.message||"আবার চেষ্টা করুন।"));
  }
 }
 async function roomDetails(id){const j=joins.find(x=>x.matchId===id&&x.uid===current.uid&&x.status==="Approved");if(!isAdmin&&!j)return openModal("ROOM DETAILS","Join Request পাঠিয়ে Approval-এর জন্য অপেক্ষা করুন।");try{const s=await db.collection("roomSecrets").doc(id).get();let r=s.exists?s.data():{};openModal("ROOM DETAILS",`<p>Room ID: <b>${esc(r.room||"Not set")}</b></p><p>Password: <b>${esc(r.password||"Not set")}</b></p>`)}catch(e){openModal("ROOM DETAILS","Room details দেখা যাচ্ছে না।")}
